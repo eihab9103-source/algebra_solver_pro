@@ -9,7 +9,14 @@ workflows:
         script: flutter create --platforms=android .
       - name: Add Camera and Internet Permissions
         script: |
-          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.INTERNET" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          dart -e '
+            import "dart:io";
+            void main() {
+              final f = File("android/app/src/main/AndroidManifest.xml");
+              final perms = "<uses-permission android:name=\"android.permission.CAMERA\"/>\n    <uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application";
+              f.writeAsStringSync(f.readAsStringSync().replaceFirst("<application", perms));
+            }
+          '
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build APK

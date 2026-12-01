@@ -1,8 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:google_generative_ai/google_generative_ai.dart';
+import 'package:http/http.dart' as http;
 import 'grades_data.dart';
 
 const String defaultGeminiApiKey = 'YOUR_GEMINI_API_KEY_HERE';
@@ -137,18 +138,22 @@ class _AiCameraSolverScreenState extends State<AiCameraSolverScreen> {
     if (_selectedImage == null && _questionController.text.trim().isEmpty) { setState(() => _aiResponse = '⚠️ يرجى تصوير المسألة أو كتابتها.'); return; }
     setState(() { _isLoading = true; _aiResponse = ''; });
     try {
-      final model = GenerativeModel(model: 'gemini-1.5-flash', apiKey: apiKey);
+      final url = Uri.parse('https://googleapis.com');
       const prompt = 'أنت مدرس رياضيات خبير في الجبر. اقرأ المسألة المرفقة وأعطِ الناتج النهائي ثم شرح خطوات الحل بالتفصيل باللغة العربية.';
-      GenerateContentResponse res;
+      final List<Map<String, dynamic>> parts = [{'text': '$prompt\n${_questionController.text}'}];
       if (_selectedImage != null) {
         final bytes = await _selectedImage!.readAsBytes();
-        res = await model.generateContent([Content.multi([TextPart('$prompt ${_questionController.text}'), DataPart('image/jpeg', bytes)])]);
-      } else {
-        res = await model.generateContent([Content.text('$prompt\n${_questionController.text}')]);
+        parts.add({'inline_data': {'mime_type': 'image/jpeg', 'data': base64Encode(bytes)}});
       }
-      setState(() => _aiResponse = res.text ?? 'لم يتم استخراج الحل.');
+      final res = await http.post(url, headers: {'Content-Type': 'application/json'}, body: jsonEncode({'contents': [{'parts': parts}]}));
+      final data = jsonDecode(res.body);
+      if (res.statusCode == 200) {
+        setState(() => _aiResponse = data['candidates'][0]['content']['parts'][0]['text'] ?? 'تم الحل.');
+      } else {
+        setState(() => _aiResponse = '❌ خطأ من الخادم: ${data['error']?['message'] ?? res.body}');
+      }
     } catch (e) {
-      setState(() => _aiResponse = '❌ خطأ: $e');
+      setState(() => _aiResponse = '❌ خطأ في الاتصال: $e');
     } finally {
       setState(() => _isLoading = false);
     }
@@ -189,4 +194,3 @@ class _AiCameraSolverScreenState extends State<AiCameraSolverScreen> {
     );
   }
 }
-

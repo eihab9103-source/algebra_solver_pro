@@ -1,1 +1,16 @@
+name: algebra_solver_pro
+description: تطبيق حسابات الجبر الشامل بالذكاء الاصطناعي
+publish_to: 'none'
+version: 2.0.0+1
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  image_picker: ^1.0.7
+  google_generative_ai: ^0.4.0
+flutter:
+  uses-material-design: true
 

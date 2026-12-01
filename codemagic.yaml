@@ -1,1 +1,19 @@
+workflows:
+  android-workflow:
+    name: Build AI Algebra App APK
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    scripts:
+      - name: Create Android platform files
+        script: flutter create --platforms=android .
+      - name: Add Camera and Internet Permissions
+        script: |
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.INTERNET" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
 

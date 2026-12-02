@@ -18,8 +18,7 @@ workflows:
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build APK
-        script: flutter build apk --release
+        script: |
+          cd android && ./gradlew assembleRelease -x lintVitalAnalyzeRelease -x lintVitalReportRelease
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
-
-

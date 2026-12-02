@@ -1,11 +1,12 @@
-import 'models.dart';
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
+import 'models.dart';
 import 'grades_data.dart';
+import 'calculator_screen.dart';
 
 const String defaultGeminiApiKey = 'YOUR_GEMINI_API_KEY_HERE';
 
@@ -41,37 +42,64 @@ class HomeScreen extends StatelessWidget {
         title: const Text('حاسبة الجبر الذكية AI', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
         centerTitle: true,
         backgroundColor: Colors.indigo.shade900,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.calculate, color: Colors.amberAccent, size: 28),
+            tooltip: 'الآلة الحاسبة العلمية',
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScientificCalculatorScreen())),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            InkWell(
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AiCameraSolverScreen())),
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [Colors.deepPurple.shade800, Colors.indigo.shade700]),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: const Row(
-                  children: [
-                    CircleAvatar(radius: 25, backgroundColor: Colors.white24, child: Icon(Icons.camera_alt, color: Colors.amberAccent, size: 28)),
-                    SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: InkWell(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AiCameraSolverScreen())),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.deepPurple.shade800, Colors.indigo.shade700]), borderRadius: BorderRadius.circular(16)),
+                      child: const Row(
                         children: [
-                          Text('حل المسائل بالكاميرا والذكاء الاصطناعي', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
-                          SizedBox(height: 4),
-                          Text('صوّر أي مسألة خارجية ليحلها AI ويشرح خطواتها', style: TextStyle(fontSize: 12, color: Colors.white70)),
+                          Icon(Icons.camera_alt, color: Colors.amberAccent, size: 28),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('حل المسائل بالكاميرا AI', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
+                                Text('صوّر أي مسألة ليشرحها AI', style: TextStyle(fontSize: 11, color: Colors.white70)),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    Icon(Icons.auto_awesome, color: Colors.amberAccent),
-                  ],
+                  ),
                 ),
-              ),
+                const SizedBox(width: 10),
+                Expanded(
+                  flex: 2,
+                  child: InkWell(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ScientificCalculatorScreen())),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.teal.shade800, Colors.teal.shade600]), borderRadius: BorderRadius.circular(16)),
+                      child: const Column(
+                        children: [
+                          Icon(Icons.calculate, color: Colors.white, size: 26),
+                          SizedBox(height: 4),
+                          Text('آلة علمية', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 14),
             Expanded(
@@ -81,12 +109,7 @@ class HomeScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final grade = allGrades[index];
                   return ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: grade.color,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
+                    style: ElevatedButton.styleFrom(backgroundColor: grade.color, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                     onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TopicsScreen(grade: grade))),
                     child: Row(
                       children: [
@@ -96,7 +119,7 @@ class HomeScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(grade.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+                              Text(grade.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                               Text(grade.subtitle, style: const TextStyle(fontSize: 12, color: Colors.white70)),
                             ],
                           ),
@@ -114,7 +137,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
 class AiCameraSolverScreen extends StatefulWidget {
   const AiCameraSolverScreen({super.key});
   @override
@@ -140,7 +162,7 @@ class _AiCameraSolverScreenState extends State<AiCameraSolverScreen> {
     setState(() { _isLoading = true; _aiResponse = ''; });
     try {
       final url = Uri.parse('https://googleapis.com');
-      const prompt = 'أنت مدرس رياضيات خبير في الجبر. اقرأ المسألة المرفقة وأعطِ الناتج النهائي ثم شرح خطوات الحل بالتفصيل باللغة العربية.';
+      const prompt = 'أنت مدرس رياضيات خبير في المنهج المصري الحديث للجبر. اقرأ المسألة المرفقة وأعطِ الناتج النهائي ثم شرح خطوات الحل بالتفصيل باللغة العربية.';
       final List<Map<String, dynamic>> parts = [{'text': '$prompt\n${_questionController.text}'}];
       if (_selectedImage != null) {
         final bytes = await _selectedImage!.readAsBytes();

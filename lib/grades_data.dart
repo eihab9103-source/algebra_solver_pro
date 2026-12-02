@@ -1,7 +1,75 @@
-import 'dart:math';
+﻿import 'dart:math';
 import 'package:flutter/material.dart';
-import 'models.dart';
 
+class GradeInfo {
+  final String title, subtitle;
+  final Color color;
+  final List<TopicInfo> topics;
+  GradeInfo({required this.title, required this.subtitle, required this.color, required this.topics});
+}
+
+class TopicInfo {
+  final String id, title, formulaHint;
+  final List<String> inputLabels;
+  TopicInfo({required this.id, required this.title, required this.formulaHint, required this.inputLabels});
+}
+
+final List<GradeInfo> allGrades = [
+  GradeInfo(
+    title: 'الصف الأول الإعدادي',
+    subtitle: 'معادلات الدرجة الأولى والأسس',
+    color: Colors.blue.shade700,
+    topics: [
+      TopicInfo(id: 'prep1_linear', title: 'معادلة الدرجة الأولى (أ س + ب = جـ)', formulaHint: 'أدخل معامل س (أ)، والحد المطلق (ب)، والناتج (جـ)', inputLabels: ['معامل س (أ)', 'الحد المطلق (ب)', 'الناتج (جـ)']),
+      TopicInfo(id: 'prep1_power', title: 'حساب القوى والأسس (أ^ن)', formulaHint: 'أدخل الأساس (أ) والأس (ن)', inputLabels: ['الأساس (أ)', 'الأس (ن)']),
+    ],
+  ),
+  GradeInfo(
+    title: 'الصف الثاني الإعدادي',
+    subtitle: 'تحليل المقدار الثلاثي والجذور',
+    color: Colors.teal.shade700,
+    topics: [
+      TopicInfo(id: 'prep2_factor', title: 'تحليل المقدار الثلاثي (س² + ب س + جـ)', formulaHint: 'أدخل معامل س (ب) والحد المطلق (جـ)', inputLabels: ['معامل س (ب)', 'الحد المطلق (جـ)']),
+      TopicInfo(id: 'prep2_roots', title: 'الجذر التربيعي والتكعيبي لعدد', formulaHint: 'أدخل العدد المطلوب حساب جذوره', inputLabels: ['العدد (س)']),
+    ],
+  ),
+  GradeInfo(
+    title: 'الصف الثالث الإعدادي',
+    subtitle: 'المعادلات الآنية والقانون العام',
+    color: Colors.green.shade700,
+    topics: [
+      TopicInfo(id: 'prep3_quadratic', title: 'حل معادلة الدرجة الثانية بالقانون العام', formulaHint: 'الصورة العامة: أ س² + ب س + جـ = 0', inputLabels: ['معامل س² (أ)', 'معامل س (ب)', 'الحد المطلق (جـ)']),
+      TopicInfo(id: 'prep3_two_vars', title: 'حل معادلتين في متغيرين (أ1 س + ب1 ص = جـ1)', formulaHint: 'أدخل معاملات المعادلة الأولى ثم الثانية', inputLabels: ['أ1', 'ب1', 'جـ1', 'أ2', 'ب2', 'جـ2']),
+    ],
+  ),
+  GradeInfo(
+    title: 'الصف الأول الثانوي',
+    subtitle: 'الأعداد المركبة والمحددات',
+    color: Colors.orange.shade800,
+    topics: [
+      TopicInfo(id: 'sec1_det2', title: 'فك المحدد الثنائي (2 × 2)', formulaHint: 'الصف الأول (أ، ب) والصف الثاني (جـ، د)', inputLabels: ['أ (صف1 عمود1)', 'ب (صف1 عمود2)', 'جـ (صف2 عمود1)', 'د (صف2 عمود2)']),
+      TopicInfo(id: 'sec1_complex', title: 'تبسيط قوى العدد التخيلي (ت^ن)', formulaHint: 'أدخل الأس الصحيح (ن) للعدد التخيلي ت', inputLabels: ['الأس (ن)']),
+    ],
+  ),
+  GradeInfo(
+    title: 'الصف الثاني الثانوي',
+    subtitle: 'المتتابعات واللوغاريتمات',
+    color: Colors.purple.shade700,
+    topics: [
+      TopicInfo(id: 'sec2_arith_seq', title: 'المتتابعة الحسابية (الحد النوني والمجموع)', formulaHint: 'أدخل الحد الأول (أ)، الأساس (د)، وعدد الحدود (ن)', inputLabels: ['الحد الأول (أ)', 'الأساس (د)', 'عدد الحدود (ن)']),
+      TopicInfo(id: 'sec2_log', title: 'حساب اللوغاريتمات (لو س للأساس أ)', formulaHint: 'أدخل العدد (س) والأساس (أ)', inputLabels: ['العدد (س)', 'الأساس (أ)']),
+    ],
+  ),
+  GradeInfo(
+    title: 'الصف الثالث الثانوي',
+    subtitle: 'التباديل والتوافيق ونظرية ذات الحدين',
+    color: Colors.red.shade800,
+    topics: [
+      TopicInfo(id: 'sec3_perm_comb', title: 'التباديل (ن ل ر) والتوافيق (ن ق ر)', formulaHint: 'أدخل قيمة العلم (ن) وقيمة الدليل (ر)', inputLabels: ['العلم (ن)', 'الدليل (ر)']),
+      TopicInfo(id: 'sec3_binomial', title: 'الحد العام في مفكوك ذات الحدين (س + أ)^ن', formulaHint: 'أدخل الأس (ن) ورتبة الحد المطلوب (ر + 1)', inputLabels: ['الأس الكلي (ن)', 'رتبة الحد المطلوب']),
+    ],
+  ),
+];
 class TopicsScreen extends StatelessWidget {
   final GradeInfo grade;
   const TopicsScreen({super.key, required this.grade});
@@ -63,81 +131,81 @@ class _SolverScreenState extends State<SolverScreen> {
         final v = controllers.map((c) => double.parse(c.text.trim())).toList();
         switch (widget.topic.id) {
           case 'prep1_linear':
-            double x = (v[2] - v[1]) / v[0];
-            finalResult = 'قيمة س = ${x.toStringAsFixed(2)}';
-            detailedSteps = '1. ننقل الحد المطلق (${v[1]}) بعكس الإشارة: ${v[0]} س = ${v[2] - v[1]}\n2. نقسم على معامل س (${v[0]}): س = ${x.toStringAsFixed(2)}';
+            double x = (v - v) / v;
+            finalResult = 'قيمة س = ';
+            detailedSteps = '1. ننقل الحد المطلق () بعكس الإشارة:  س = \n2. نقسم على معامل س (): س = ';
             break;
           case 'prep1_power':
-            num res = pow(v[0], v[1]);
-            finalResult = 'الناتج = $res';
-            detailedSteps = 'نضرب الأساس (${v[0]}) في نفسه (${v[1]}) من المرات = $res';
+            num res = pow(v, v);
+            finalResult = 'الناتج = ';
+            detailedSteps = 'نضرب الأساس () في نفسه () من المرات = ';
             break;
           case 'prep2_factor':
-            double d = v[0] * v[0] - 4 * v[1];
-            if (d < 0) { finalResult = 'غير قابل للتحليل في ح'; detailedSteps = 'المميز = $d (سالب).'; }
+            double d = v * v - 4 * v;
+            if (d < 0) { finalResult = 'غير قابل للتحليل في ح'; detailedSteps = 'المميز =  (سالب).'; }
             else {
-              double r1 = (-v[0] + sqrt(d)) / 2, r2 = (-v[0] - sqrt(d)) / 2;
-              finalResult = 'الجذران: س = $r1 ، س = $r2';
-              detailedSteps = '1. نبحث عن عددين حاصل ضربهما ${v[1]} ومجموعهما ${v[0]}.\n2. القوسان: (س - ($r1)) (س - ($r2))';
+              double r1 = (-v + sqrt(d)) / 2, r2 = (-v - sqrt(d)) / 2;
+              finalResult = 'الجذران: س =  ، س = ';
+              detailedSteps = '1. نبحث عن عددين حاصل ضربهما  ومجموعهما .\n2. القوسان: (س - ()) (س - ())';
             }
             break;
           case 'prep2_roots':
-            String sq = v[0] >= 0 ? sqrt(v[0]).toStringAsFixed(3) : 'غير معرف';
-            double cb = v[0] >= 0 ? pow(v[0], 1 / 3).toDouble() : -pow(-v[0], 1 / 3).toDouble();
-            finalResult = 'التربيعي: $sq | التكعيبي: ${cb.toStringAsFixed(3)}';
-            detailedSteps = 'الجذر التربيعي = $sq ، والجذر التكعيبي = ${cb.toStringAsFixed(3)}';
+            String sq = v >= 0 ? sqrt(v).toStringAsFixed(3) : 'غير معرف';
+            double cb = v >= 0 ? pow(v, 1 / 3).toDouble() : -pow(-v, 1 / 3).toDouble();
+            finalResult = 'التربيعي:  | التكعيبي: ';
+            detailedSteps = 'الجذر التربيعي =  ، والجذر التكعيبي = ';
             break;
           case 'prep3_quadratic':
-            double d = v[1] * v[1] - 4 * v[0] * v[2];
-            if (d < 0) { finalResult = 'مجموعة الحل = فاي (Ø)'; detailedSteps = 'المميز (ب² - 4أجـ) = $d (سالب).'; }
+            double d = v * v - 4 * v * v;
+            if (d < 0) { finalResult = 'مجموعة الحل = فاي (Ø)'; detailedSteps = 'المميز (ب² - 4أجـ) =  (سالب).'; }
             else {
-              double x1 = (-v[1] + sqrt(d)) / (2 * v[0]), x2 = (-v[1] - sqrt(d)) / (2 * v[0]);
-              finalResult = 'س1 = ${x1.toStringAsFixed(2)} ، س2 = ${x2.toStringAsFixed(2)}';
-              detailedSteps = '1. المميز = $d\n2. بالقانون العام: س = (-ب ± √المميز) ÷ 2أ\n3. الحلول: ${x1.toStringAsFixed(2)} و ${x2.toStringAsFixed(2)}';
+              double x1 = (-v + sqrt(d)) / (2 * v), x2 = (-v - sqrt(d)) / (2 * v);
+              finalResult = 'س1 =  ، س2 = ';
+              detailedSteps = '1. المميز = \n2. بالقانون العام: س = (-ب ± √المميز) ÷ 2أ\n3. الحلول:  و ';
             }
             break;
           case 'prep3_two_vars':
-            double det = v[0] * v[4] - v[3] * v[1];
+            double det = v * v - v * v;
             if (det == 0) { finalResult = 'لا يوجد حل وحيد'; detailedSteps = 'محدد المعاملات يساوي صفراً.'; }
             else {
-              double x = (v[2] * v[4] - v[5] * v[1]) / det, y = (v[0] * v[5] - v[3] * v[2]) / det;
-              finalResult = 'س = ${x.toStringAsFixed(2)} ، ص = ${y.toStringAsFixed(2)}';
-              detailedSteps = '1. محدد المعاملات Δ = $det\n2. س = Δس ÷ Δ = ${x.toStringAsFixed(2)}\n3. ص = Δص ÷ Δ = ${y.toStringAsFixed(2)}';
+              double x = (v * v - v * v) / det, y = (v * v - v * v) / det;
+              finalResult = 'س =  ، ص = ';
+              detailedSteps = '1. محدد المعاملات Δ = \n2. س = Δس ÷ Δ = \n3. ص = Δص ÷ Δ = ';
             }
             break;
           case 'sec1_det2':
-            double res = (v[0] * v[3]) - (v[1] * v[2]);
-            finalResult = 'قيمة المحدد = $res';
-            detailedSteps = '(القطر الرئيسي ${v[0]}×${v[3]}) - (القطر الآخر ${v[1]}×${v[2]}) = $res';
+            double res = (v * v) - (v * v);
+            finalResult = 'قيمة المحدد = ';
+            detailedSteps = '(القطر الرئيسي ×) - (القطر الآخر ×) = ';
             break;
           case 'sec1_complex':
-            int rem = v[0].toInt() % 4; if (rem < 0) rem += 4;
+            int rem = v.toInt() % 4; if (rem < 0) rem += 4;
             String ans = ['1', 'ت', '-1', '-ت'][rem];
-            finalResult = 'ت^${v[0].toInt()} = $ans';
-            detailedSteps = 'باقي قسمة الأس (${v[0].toInt()}) على 4 هو $rem، إذن الناتج = $ans';
+            finalResult = 'ت^ = ';
+            detailedSteps = 'باقي قسمة الأس () على 4 هو ، إذن الناتج = ';
             break;
           case 'sec2_arith_seq':
-            int n = v[2].toInt();
-            double tn = v[0] + (n - 1) * v[1], sn = (n / 2) * (2 * v[0] + (n - 1) * v[1]);
-            finalResult = 'الحد النوني = $tn | المجموع = $sn';
-            detailedSteps = '1. ح_$n = أ + (ن-1)د = $tn\n2. جـ_$n = (ن/2)[2أ + (ن-1)د] = $sn';
+            int n = v.toInt();
+            double tn = v + (n - 1) * v, sn = (n / 2) * (2 * v + (n - 1) * v);
+            finalResult = 'الحد النوني =  | المجموع = ';
+            detailedSteps = '1. ح_ = أ + (ن-1)د = \n2. جـ_ = (ن/2)[2أ + (ن-1)د] = ';
             break;
           case 'sec2_log':
-            double res = log(v[0]) / log(v[1]);
-            finalResult = 'الناتج = ${res.toStringAsFixed(4)}';
-            detailedSteps = 'لو(${v[0]}) ÷ لو(${v[1]}) = ${res.toStringAsFixed(4)}';
+            double res = log(v) / log(v);
+            finalResult = 'الناتج = ';
+            detailedSteps = 'لو() ÷ لو() = ';
             break;
           case 'sec3_perm_comb':
-            int n = v[0].toInt(), r = v[1].toInt();
+            int n = v.toInt(), r = v.toInt();
             double nPr = fact(n) / fact(n - r), nCr = nPr / fact(r);
-            finalResult = 'التباديل = ${nPr.toInt()} | التوافيق = ${nCr.toInt()}';
-            detailedSteps = '1. التباديل = $n! ÷ ${n - r}! = ${nPr.toInt()}\n2. التوافيق = ${nPr.toInt()} ÷ $r! = ${nCr.toInt()}';
+            finalResult = 'التباديل =  | التوافيق = ';
+            detailedSteps = '1. التباديل = ! ÷ ! = \n2. التوافيق =  ÷ ! = ';
             break;
           case 'sec3_binomial':
-            int n = v[0].toInt(), r = v[1].toInt() - 1;
+            int n = v.toInt(), r = v.toInt() - 1;
             double nCr = fact(n) / (fact(r) * fact(n - r));
-            finalResult = 'ح_${r + 1} = ${nCr.toInt()} س^${n - r} أ^$r';
-            detailedSteps = 'رتبة الحد = ر+1 ← ر = $r\nالمعامل = ${n}ق${r} = ${nCr.toInt()}';
+            finalResult = 'ح_ =  س^ أ^';
+            detailedSteps = 'رتبة الحد = ر+1 ← ر = \nالمعامل = ق = ';
             break;
         }
       } catch (e) {
